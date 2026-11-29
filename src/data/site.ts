@@ -1,4 +1,5 @@
 export const nav = [
+  { href: '/finishes/', label: 'Finishes' },
   { href: '/how-it-works/', label: 'How it works' },
   { href: '/coverage/', label: 'Coverage' },
   { href: '/trust/', label: 'Evidence' },

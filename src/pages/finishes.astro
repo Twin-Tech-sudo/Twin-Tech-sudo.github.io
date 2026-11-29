@@ -1,0 +1,105 @@
+---
+import ProductLayout from '../layouts/ProductLayout.astro'
+import PageHead from '../components/PageHead.astro'
+import EnquiryForm from '../components/EnquiryForm.astro'
+
+const trades = [
+  {
+    kicker: 'Walls',
+    title: 'Wall finishes and hygienic cladding',
+    text: 'PVC and hygienic sheet cladding such as Altro Whiterock, Be-Plas, Bioclad, AM Clad, Saniclad and Trovex, plus plaster, paint and wall protection.',
+    items: [
+      'Clad wall area by room, at the height the drawings give',
+      'Corners and stops as extra-over lines',
+      'Runs under 300 mm measured apart from full-width sheets',
+      'Crash rails, corner guards and door-head cladding',
+    ],
+  },
+  {
+    kicker: 'Floors',
+    title: 'Floor finishes and skirtings',
+    text: 'Safety vinyl, sheet and tile flooring, carpet and resin, with the screeds and insulation under them.',
+    items: [
+      'Floor finish areas from the room areas on the plans',
+      'Skirtings from each room’s traced wall line, less door openings',
+      'Screed, insulation and membrane build-ups from floor notes',
+      'Every finish code grouped and totalled',
+    ],
+  },
+  {
+    kicker: 'Ceilings',
+    title: 'Ceilings and bulkheads',
+    text: 'Suspended grid, plasterboard and fire-rated ceilings, read from reflected ceiling plans.',
+    items: [
+      'Ceiling type by room, joined to the room areas',
+      'Grid, plasterboard and fire-rated ceilings measured by type',
+      'Ceiling heights read from the ceiling plan, and used for full-height walls',
+    ],
+  },
+]
+
+const drawn = [
+  { title: 'Colour-keyed finishes plans', text: 'Coloured lines along the walls, matched to the colour samples or tags in the key, measured as runs.' },
+  { title: 'Room codes and finish schedules', text: 'A code in each room tag (“WF-08”, “Wc:1”) or a schedule of finishes by room, joined to the legend that says what each code means.' },
+  { title: 'Notes and leaders', text: 'A note such as “WALLS: HYGIENIC CLADDING” with a leader pointing into the room is read and the room it points at is measured.' },
+  { title: 'Wall types', text: 'Partition and blockwork types tagged on setting-out plans, measured as a length per type.' },
+  { title: 'Sheets with no printed scale', text: 'Where a finishes plan says “as indicated”, the scale is set by matching a room’s outline to its tagged area on another drawing.' },
+  { title: 'Heights from the pack', text: 'Ceiling heights tagged on reflected ceiling plans and heights written in notes. Where none is drawn, the assumed height is stated on the line.' },
+]
+---
+<ProductLayout title="Wall, Floor & Ceiling Finishes Take-Off | BOQExtract" description="Take-off software for finishes subcontractors: hygienic wall cladding such as Altro Whiterock, floors, skirtings and ceilings measured from tender drawings.">
+  <PageHead kicker="For finishes subcontractors" title="Walls, floors and ceilings, measured from the tender pack." accent="Built for the firms that do all three." intro="The same contractors usually price the wall cladding, the flooring and the ceilings on a job. BOQExtract reads the finishes plans, room schedules and ceiling plans in a tender pack and drafts the quantities for all three, with every line linked to the drawing it came from." />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cards-3">
+        {trades.map(trade => <article class="card">
+          <span class="kicker">{trade.kicker}</span>
+          <h2 style="font-size:21px">{trade.title}</h2>
+          <p>{trade.text}</p>
+          <ul class="tick-list">{trade.items.map(item => <li>{item}</li>)}</ul>
+        </article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split top">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Read the way it is drawn</span>
+        <h2>Every architect marks finishes differently.</h2>
+        <p>One practice draws the cladding as an orange line round the kitchen. Another puts a code in the room tag. A third writes a note with a leader, or specifies it by wall type on the setting-out plan. BOQExtract has readers for each of these, and tells you which one it used.</p>
+      </div>
+      <div class="feature-list">
+        {drawn.map((item, index) => <div><span class="ico">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split top">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Your estimator stays in charge</span>
+        <h2>It shows its working, and its gaps.</h2>
+        <p>Every quantity says how it was measured: which plan, which outline, what scale and what height. Anything the drawings do not settle is raised for review rather than guessed.</p>
+      </div>
+      <ul class="tick-list">
+        <li>A room that will not trace cleanly is listed for checking, not estimated</li>
+        <li>Assumed heights are stated on the line, so you can change them</li>
+        <li>Duplicate copies of the same sheet are only measured once</li>
+        <li>It runs on your own computer, and your drawings stay with you</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="apply">
+    <div class="wrap split top">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Try it on a job you’ve priced</span>
+        <h2>Send us a finishes tender you’ve already won or lost.</h2>
+        <p>We’ll run the tender pack and put our quantities side by side with your take-off or the main contractor’s bill, so you can see what it gets and what it misses.</p>
+      </div>
+      <EnquiryForm interest="Design partner programme" />
+    </div>
+  </section>
+</ProductLayout>
