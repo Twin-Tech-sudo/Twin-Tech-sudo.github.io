@@ -15,7 +15,7 @@ export const articles = [
 export const site = {
   name: 'BOQ Extract',
   url: import.meta.env.PUBLIC_SITE_URL || 'https://twin-tech-sudo.github.io',
-  email: import.meta.env.PUBLIC_CONTACT_EMAIL || '',
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@boqextract.com',
   legalName: import.meta.env.PUBLIC_LEGAL_NAME || '',
   companyNumber: import.meta.env.PUBLIC_COMPANY_NUMBER || '',
   registeredOffice: import.meta.env.PUBLIC_REGISTERED_OFFICE || '',
