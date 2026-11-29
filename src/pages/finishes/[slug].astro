@@ -1,0 +1,84 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro'
+import PageHead from '../../components/PageHead.astro'
+import EnquiryForm from '../../components/EnquiryForm.astro'
+import { trades, type Trade } from '../../data/trades'
+
+export function getStaticPaths() {
+  return trades.map(trade => ({ params: { slug: trade.slug }, props: { trade } }))
+}
+const { trade } = Astro.props as { trade: Trade }
+const others = trades.filter(other => other.slug !== trade.slug)
+---
+<ProductLayout title={trade.seoTitle} description={trade.description}>
+  <PageHead kicker={trade.kicker} title={trade.title} accent={trade.accent} intro={trade.intro} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">What it measures</span><h2>Quantities drafted from the pack.</h2></div>
+      <div class="cards-3">
+        {trade.measures.map(item => <article class="card"><h3 style="font-size:18px">{item.title}</h3><p>{item.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  {trade.extra && <section class="section alt">
+    <div class="wrap split top">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">{trade.extra.kicker}</span>
+        <h2>{trade.extra.title}</h2>
+        <p>{trade.extra.text}</p>
+      </div>
+      <ul class="tick-list">{trade.extra.items.map(item => <li>{item}</li>)}</ul>
+    </div>
+  </section>}
+
+  <section class={`section${trade.extra ? '' : ' alt'}`}>
+    <div class="wrap split top">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Read the way it is drawn</span>
+        <h2>The drawing styles it reads.</h2>
+        <p>Every practice marks {trade.kicker.toLowerCase()} differently. BOQExtract has a reader for each of these and tells you which one it used for every line.</p>
+        {trade.products && <div style="margin-top:28px">
+          <h3 style="font-size:16px;margin-bottom:12px">{trade.products.title}</h3>
+          <div class="formats">{trade.products.items.map(item => <span>{item}</span>)}</div>
+        </div>}
+      </div>
+      <div class="feature-list">
+        {trade.drawn.map((item, index) => <div><span class="ico">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class={`section${trade.extra ? ' alt' : ''}`}>
+    <div class="wrap split top">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Raised for review</span>
+        <h2>What it leaves to your estimator.</h2>
+        <p>Anything the drawings do not settle is listed for checking rather than guessed, and every quantity says which plan, outline, scale and height it came from.</p>
+      </div>
+      <ul class="tick-list">{trade.review.map(item => <li>{item}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:20px"><span class="kicker">Other finishes</span><h2 style="font-size:26px">The same firms usually price all three.</h2></div>
+      <div class="cards-3">
+        {others.map(other => <a class="card" href={`/finishes/${other.slug}/`} style="text-decoration:none"><span class="kicker">{other.kicker}</span><h3 style="font-size:18px">{other.label}</h3><p>{other.menuNote}</p><span class="text-link">See {other.kicker.toLowerCase()} →</span></a>)}
+        <a class="card" href="/finishes/" style="text-decoration:none"><span class="kicker">Overview</span><h3 style="font-size:18px">Walls, floors and ceilings together</h3><p>How one tender pack covers all three.</p><span class="text-link">See the overview →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="apply">
+    <div class="wrap split top">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="kicker">Try it on a job you’ve priced</span>
+        <h2>Send us a tender you’ve already priced.</h2>
+        <p>We’ll run the pack and put our {trade.kicker.toLowerCase()} quantities side by side with your take-off or the main contractor’s bill, so you can see what it gets and what it misses.</p>
+      </div>
+      <EnquiryForm interest="Design partner programme" />
+    </div>
+  </section>
+</ProductLayout>

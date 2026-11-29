@@ -1,5 +1,16 @@
-export const nav = [
-  { href: '/finishes/', label: 'Finishes' },
+import { trades } from './trades'
+
+export interface NavItem { href: string; label: string; note?: string; children?: NavItem[] }
+
+export const nav: NavItem[] = [
+  {
+    href: '/finishes/',
+    label: 'Trades',
+    children: [
+      ...trades.map(trade => ({ href: `/finishes/${trade.slug}/`, label: trade.label, note: trade.menuNote })),
+      { href: '/finishes/', label: 'All finishes together', note: 'For firms that do walls, floors and ceilings' },
+    ],
+  },
   { href: '/how-it-works/', label: 'How it works' },
   { href: '/coverage/', label: 'Coverage' },
   { href: '/trust/', label: 'Evidence' },

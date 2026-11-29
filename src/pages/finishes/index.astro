@@ -1,10 +1,11 @@
 ---
-import ProductLayout from '../layouts/ProductLayout.astro'
-import PageHead from '../components/PageHead.astro'
-import EnquiryForm from '../components/EnquiryForm.astro'
+import ProductLayout from '../../layouts/ProductLayout.astro'
+import PageHead from '../../components/PageHead.astro'
+import EnquiryForm from '../../components/EnquiryForm.astro'
 
 const trades = [
   {
+    href: '/finishes/walls/',
     kicker: 'Walls',
     title: 'Wall finishes and hygienic cladding',
     text: 'PVC and hygienic sheet cladding such as Altro Whiterock, Be-Plas, Bioclad, AM Clad, Saniclad and Trovex, plus plaster, paint and wall protection.',
@@ -16,6 +17,7 @@ const trades = [
     ],
   },
   {
+    href: '/finishes/floors/',
     kicker: 'Floors',
     title: 'Floor finishes and skirtings',
     text: 'Safety vinyl, sheet and tile flooring, carpet and resin, with the screeds and insulation under them.',
@@ -27,6 +29,7 @@ const trades = [
     ],
   },
   {
+    href: '/finishes/ceilings/',
     kicker: 'Ceilings',
     title: 'Ceilings and bulkheads',
     text: 'Suspended grid, plasterboard and fire-rated ceilings, read from reflected ceiling plans.',
@@ -58,6 +61,7 @@ const drawn = [
           <h2 style="font-size:21px">{trade.title}</h2>
           <p>{trade.text}</p>
           <ul class="tick-list">{trade.items.map(item => <li>{item}</li>)}</ul>
+          <a class="text-link" href={trade.href} style="margin-top:auto">More on {trade.kicker.toLowerCase()} →</a>
         </article>)}
       </div>
     </div>

@@ -7,7 +7,14 @@ const path = Astro.url.pathname
   <div class="wrap header-inner">
     <Brand />
     <nav id="site-nav" aria-label="Main navigation">
-      {nav.map(item => <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      {nav.map((item, index) => item.children ? (
+        <div class="nav-drop" data-drop>
+          <button type="button" class="nav-drop-toggle" aria-expanded="false" aria-controls={`nav-drop-${index}`} data-current={path.startsWith(item.href) ? 'true' : undefined}>{item.label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" id={`nav-drop-${index}`}>
+            {item.children.map(child => <a href={child.href} aria-current={path === child.href ? 'page' : undefined}><strong>{child.label}</strong>{child.note && <span>{child.note}</span>}</a>)}
+          </div>
+        </div>
+      ) : <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
       <a class="btn btn-acid btn-sm" href="/pilot/#apply">Join the pilot</a>
     </nav>
     <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span class="sr-only">Menu</span></button>
@@ -19,6 +26,14 @@ const path = Astro.url.pathname
   button?.addEventListener('click', () => {
     const open = header!.classList.toggle('open')
     button.setAttribute('aria-expanded', String(open))
+  })
+  // Trades dropdown: click or tap toggles it; Escape or a click elsewhere closes it.
+  header?.querySelectorAll<HTMLElement>('[data-drop]').forEach(drop => {
+    const toggle = drop.querySelector<HTMLButtonElement>('.nav-drop-toggle')!
+    const set = (open: boolean) => { drop.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)) }
+    toggle.addEventListener('click', event => { event.stopPropagation(); set(!drop.classList.contains('open')) })
+    document.addEventListener('click', event => { if (!drop.contains(event.target as Node)) set(false) })
+    drop.addEventListener('keydown', event => { if (event.key === 'Escape') { set(false); toggle.focus() } })
   })
   const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 12)
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true })
