@@ -81,7 +81,7 @@ export default function Studio() {
 
   return <div className="studio-app">
     <aside className={mobileNav ? 'studio-sidebar open' : 'studio-sidebar'}>
-      <div className="studio-brand"><img src="/boqextract-mark-256.png" width="256" height="256" alt="" /><span>BOQ Extract <b>Studio</b></span><button onClick={() => setMobileNav(false)}><X /></button></div>
+      <div className="studio-brand"><img src="/boqextract-mark-256.png" width="256" height="256" alt="" /><span>BOQExtract <b>Studio</b></span><button onClick={() => setMobileNav(false)}><X /></button></div>
       <nav>{nav.map(({ id, label, icon: Icon }) => <button className={tab === id ? 'active' : ''} onClick={() => { setTab(id); setMobileNav(false) }} key={id}><Icon /><span>{label}</span>{id === 'enquiries' && enquiryCount > 0 && <b>{enquiryCount}</b>}</button>)}</nav>
       <div className="studio-user"><div>{session.user.email?.slice(0, 1).toUpperCase()}</div><span><b>Owner</b><small>{session.user.email}</small></span><button aria-label="Sign out" onClick={() => supabase?.auth.signOut()}><LogOut /></button></div>
     </aside>

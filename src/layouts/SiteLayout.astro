@@ -74,7 +74,7 @@ const jsonLd = [organisation, software, website, ...(breadcrumb ? [breadcrumb] :
     <link rel="icon" type="image/png" sizes="256x256" href="/boqextract-mark-256.png" />
     <link rel="apple-touch-icon" href="/boqextract-mark-256.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title="BOQ Extract Insights" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="BOQExtract Insights" href="/rss.xml" />
     {jsonLd.map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
     <slot name="head" />
   </head>

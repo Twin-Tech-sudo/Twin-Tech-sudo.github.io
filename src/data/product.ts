@@ -1,6 +1,6 @@
-// Product content for the BOQ Extract website.
+// Product content for the BOQExtract website.
 // Claims policy: describe capability, never measured accuracy. Accuracy figures are published
-// only for work sections that an independent QS has certified (see the BOQ Extract repo's
+// only for work sections that an independent QS has certified (see the BOQExtract repo's
 // docs/international-sales-readiness.md and docs/pilot-offer.md).
 
 export type CoverageStatus = 'measures' | 'review' | 'roadmap'
@@ -173,7 +173,7 @@ export const pilots = [
 ]
 
 export const pilotFaqs = [
-  { q: 'Do we have to upload our drawings anywhere?', a: 'No. BOQ Extract runs on a Windows computer you control. Pilot installations run locally and offline, with network processing and paid AI providers switched off.' },
+  { q: 'Do we have to upload our drawings anywhere?', a: 'No. BOQExtract runs on a Windows computer you control. Pilot installations run locally and offline, with network processing and paid AI providers switched off.' },
   { q: 'Can we price a live tender from the output?', a: 'Not during a pilot. Pilot output is a review-required draft. The point of a pilot is to compare it with bills you already trust and find out exactly where it helps and where a person still needs to step in.' },
   { q: 'What do you need from us?', a: 'Drawing packs you have the right to share with us, the bills you produced for them, some time from a named QS, and honest feedback. We agree in writing what is kept, for how long and for what purpose.' },
   { q: 'Which trades work best today?', a: 'Internal fit-out trades are the strongest starting point: partitions, ceilings, room finishes, doors, windows and ironmongery schedules. The coverage page shows the current status of every NRM2 work section.' },

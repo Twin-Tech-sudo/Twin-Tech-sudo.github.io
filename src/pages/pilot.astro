@@ -5,8 +5,8 @@ import EnquiryForm from '../components/EnquiryForm.astro'
 import { pilots, pilotFaqs } from '../data/product'
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pilotFaqs.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) }
 ---
-<ProductLayout title="Pilot Programme | BOQ Extract" description="Test BOQ Extract on tender packs you have already priced. Free design partner places plus paid pilots from £2,500, run locally on your own machine." schema={faqSchema} cta={false}>
-  <PageHead kicker="Pilot programme" title="Prove it on your own projects." accent="Before you commit." intro="The only fair test of automated takeoff is a pack you’ve already priced. Our pilots run BOQ Extract on your past tenders, on your own machine, and compare the result line by line with the bills you trust." />
+<ProductLayout title="Pilot Programme | BOQExtract" description="Test BOQExtract on tender packs you have already priced. Free design partner places plus paid pilots from £2,500, run locally on your own machine." schema={faqSchema} cta={false}>
+  <PageHead kicker="Pilot programme" title="Prove it on your own projects." accent="Before you commit." intro="The only fair test of automated takeoff is a pack you’ve already priced. Our pilots run BOQExtract on your past tenders, on your own machine, and compare the result line by line with the bills you trust." />
 
   <section class="section">
     <div class="wrap">

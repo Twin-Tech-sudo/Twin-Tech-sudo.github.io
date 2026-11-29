@@ -1,6 +1,6 @@
 {
-  "name": "BOQ Extract",
-  "short_name": "BOQ Extract",
+  "name": "BOQExtract",
+  "short_name": "BOQExtract",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
